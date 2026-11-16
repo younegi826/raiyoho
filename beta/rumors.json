@@ -1,6 +1,36 @@
 {
- "updated": "2026-11-05",
+ "updated": "2026-11-16",
  "items": [
+  {
+   "date": "2026-11-12",
+   "team": "日本球団（未定）",
+   "stage": "調査",
+   "mlbam": 693312,
+   "name": "Kyle Nicolas",
+   "title": "ナショナルズが自由契約に。最速162キロの27歳右腕、米報道は日本・韓国など海外移籍の可能性を指摘",
+   "source": "Full-Count",
+   "url": "https://news.infoseek.co.jp/article/fullcount_2045359"
+  },
+  {
+   "date": "2026-11-10",
+   "team": "DeNA",
+   "stage": "合意",
+   "mlbam": 676369,
+   "name": "Nelson Velázquez",
+   "title": "アストロズを自由契約になった外野手ネルソン・ベラスケスと契約合意（米記者の報道、身体検査へ）。MLB通算37本塁打",
+   "source": "日刊スポーツ（米記者のSNS）",
+   "url": "https://isplus.com/article/view/isp202611100096"
+  },
+  {
+   "date": "2026-11-10",
+   "team": "広島",
+   "stage": "決定",
+   "mlbam": 668834,
+   "name": "Easton McGee",
+   "title": "201センチの右腕イーストン・マギーを獲得と発表。来季の先発候補（推定年俸65万ドル）",
+   "source": "共同通信／ベースボールチャンネル",
+   "url": "https://kumanichi.com/articles/2056176"
+  },
   {
    "date": "2026-11-04",
    "team": "阪神",
