@@ -1,25 +1,175 @@
 {
- "updated": "2026-11-16",
+ "updated": "2026-12-25",
  "items": [
   {
-   "date": "2026-11-12",
+   "date": "2026-12-24",
    "team": "日本球団（未定）",
-   "stage": "調査",
-   "mlbam": 693312,
-   "name": "Kyle Nicolas",
-   "title": "ナショナルズが自由契約に。最速162キロの27歳右腕、米報道は日本・韓国など海外移籍の可能性を指摘",
-   "source": "Full-Count",
-   "url": "https://news.infoseek.co.jp/article/fullcount_2045359"
+   "stage": "動き",
+   "mlbam": null,
+   "name": null,
+   "title": "MLBのロックアウトが長期化。シャーザーやアロザレーナら大物FAの日本移籍の可能性も報道",
+   "source": "産経新聞（Yahoo!ニュース）",
+   "url": "https://news.yahoo.co.jp/articles/a1bc9ee600ce6d40749c0dcf4d1e91c76e65725f"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-22",
+   "team": "阪神",
+   "stage": "決定",
+   "mlbam": 670242,
+   "name": "Matt Wallner",
+   "title": "ツインズのマット・ウォルナー外野手の獲得を発表。MLB通算で長打力のある左の大砲",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-16",
+   "team": "広島",
+   "stage": "決定",
+   "mlbam": 692585,
+   "name": "Yanquiel Fernández",
+   "title": "ヤンキース傘下3Aのヤンキエル・フェルナンデス外野手（23歳・キューバ出身）の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-14",
    "team": "DeNA",
-   "stage": "合意",
+   "stage": "決定",
    "mlbam": 676369,
    "name": "Nelson Velázquez",
-   "title": "アストロズを自由契約になった外野手ネルソン・ベラスケスと契約合意（米記者の報道、身体検査へ）。MLB通算37本塁打",
-   "source": "日刊スポーツ（米記者のSNS）",
-   "url": "https://isplus.com/article/view/isp202611100096"
+   "title": "ネルソン・ベラスケス外野手との契約を正式発表（背番号50）",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-13",
+   "team": "DeNA",
+   "stage": "決定",
+   "mlbam": 672578,
+   "name": "Carlos Hernández",
+   "title": "ガーディアンズのカルロス・ヘルナンデス投手（193センチ右腕）の獲得を発表（背番号49）",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-11",
+   "team": "オリックス",
+   "stage": "決定",
+   "mlbam": 693312,
+   "name": "Kyle Nicolas",
+   "title": "最速162キロ右腕カイル・ニコラスの獲得を発表（背番号45）",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-11",
+   "team": "オリックス",
+   "stage": "決定",
+   "mlbam": 683610,
+   "name": "Leandro Pineda",
+   "title": "ナショナルズ傘下3Aのレアンドロ・ピネダ外野手と育成契約",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-07",
+   "team": "ヤクルト",
+   "stage": "決定",
+   "mlbam": 694363,
+   "name": "Jared Shuster",
+   "title": "カージナルスのジャレッド・シュースター投手（左腕）の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-06",
+   "team": "阪神",
+   "stage": "動き",
+   "mlbam": 666624,
+   "name": "Christopher Morel",
+   "title": "獲得候補と報じられたクリストファー・モレル内野手の獲得を見送り（報道）",
+   "source": "スポーツ報知／RONSPO（まとめ）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-05",
+   "team": "ヤクルト",
+   "stage": "決定",
+   "mlbam": 670183,
+   "name": "Garrett Acton",
+   "title": "ツインズのギャレット・アクトン投手の獲得を発表（新外国人投手3人の1人）",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-05",
+   "team": "ヤクルト",
+   "stage": "決定",
+   "mlbam": 694356,
+   "name": "Nick Garcia",
+   "title": "マリナーズ傘下のニック・ガルシア投手の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-05",
+   "team": "ロッテ",
+   "stage": "決定",
+   "mlbam": 663978,
+   "name": "Chris Paddack",
+   "title": "前サムスン（韓国）のクリス・パダック投手の獲得を発表。MLBではパドレスなどで先発",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-12-03",
+   "team": "阪神",
+   "stage": "決定",
+   "mlbam": 687134,
+   "name": "Bradley Blalock",
+   "title": "ブラッドリー・ブレイロック投手の獲得を正式発表（単年契約と報道）",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-11-29",
+   "team": "中日",
+   "stage": "決定",
+   "mlbam": 656726,
+   "name": "Sam McWilliams",
+   "title": "レッドソックス傘下3Aのサム・マクウィリアムズ投手の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-11-29",
+   "team": "中日",
+   "stage": "決定",
+   "mlbam": 669899,
+   "name": "Ryan Ward",
+   "title": "ライアン・ウォード外野手との来季契約を正式発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-11-23",
+   "team": "日本ハム",
+   "stage": "決定",
+   "mlbam": 663432,
+   "name": "Tanner Rainey",
+   "title": "タイガースのタナー・レイニー投手（33歳・救援右腕）の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
+  },
+  {
+   "date": "2026-11-19",
+   "team": "楽天",
+   "stage": "決定",
+   "mlbam": 642133,
+   "name": "Rowdy Tellez",
+   "title": "ブレーブスのラウディ・テレズ内野手の獲得を発表",
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
   },
   {
    "date": "2026-11-10",
@@ -28,18 +178,8 @@
    "mlbam": 668834,
    "name": "Easton McGee",
    "title": "201センチの右腕イーストン・マギーを獲得と発表。来季の先発候補（推定年俸65万ドル）",
-   "source": "共同通信／ベースボールチャンネル",
-   "url": "https://kumanichi.com/articles/2056176"
-  },
-  {
-   "date": "2026-11-04",
-   "team": "阪神",
-   "stage": "調査",
-   "mlbam": 687134,
-   "name": "Bradley Blalock",
-   "title": "マーリンズを自由契約になった25歳右腕。最速159キロ・7球種の先発候補として阪神が獲得調査（補強第1弾か）",
-   "source": "デイリースポーツ／スポニチ",
-   "url": "https://www.daily.co.jp/tigers/2026/11/05/0021001406.shtml"
+   "source": "プロ野球の新外国人一覧（各球団発表）",
+   "url": "https://baseballinfo.net/foreign/new"
   },
   {
    "date": "2026-11-04",
@@ -66,16 +206,6 @@
    "title": "DH制の導入に備え、新外国人選手の獲得を調査（選手名はまだ報道なし）",
    "source": "デイリースポーツ",
    "url": "https://www.daily.co.jp/baseball/carp/2026/10/08/0020905101.shtml"
-  },
-  {
-   "date": "2026-09-22",
-   "team": "中日",
-   "stage": "決定",
-   "mlbam": 669899,
-   "name": "Ryan Ward",
-   "title": "ドジャースからライアン・ウォードを獲得（金銭譲渡）",
-   "source": "MLB Trade Rumors",
-   "url": "https://www.mlbtraderumors.com/nippon-professional-baseball"
   }
  ]
 }
