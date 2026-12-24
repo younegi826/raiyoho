@@ -409,6 +409,50 @@ th, td { padding: 8px 12px; text-align: left; border-top: 1px solid var(--line);
 thead th { border-top: 0; font-size: 12px; color: var(--ink-2); font-weight: 700; background: var(--paper); }
 td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .toast, .dname { transition: none; } }
+
+/* ---------- 2026-12 UI pass: emphasis + compact controls ---------- */
+.lede { font-size: 14px; }
+.xlink { display: flex; justify-content: space-between; width: 100%; max-width: 540px; border-radius: var(--r); padding: 12px 14px; background: var(--blue-soft); border-color: transparent; }
+.xlink b { font-size: 15px; }
+@media (max-width: 640px) {
+  .facts { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; }
+  .fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .fact .v { font-size: 24px; }
+  .fact .s { font-size: 11px; }
+}
+.signed { display: block; overflow: hidden; margin-top: 18px; padding: 12px 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: inset 4px 0 0 var(--red); }
+.signed:empty { display: none; }
+.sg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 0 14px 8px 18px; }
+.sg-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 19px; line-height: 1.3; }
+.sg-head h2 em { font-style: normal; color: var(--red); }
+.sg-head small { font-size: 11.5px; color: var(--ink-3); }
+.sg-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 14px 4px 18px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.sg-row::-webkit-scrollbar { display: none; }
+.sg-card { flex: none; width: 150px; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 10px 11px 9px; text-align: left; display: grid; gap: 2px; align-content: start; }
+.sg-card:hover { border-color: var(--red); }
+.sg-card .tm { justify-self: start; font-size: 11px; font-weight: 700; color: #fff; background: var(--red); border-radius: 4px; padding: 0 6px; line-height: 18px; }
+.sg-card .dt { font-size: 11px; color: var(--ink-3); font-family: var(--f-mono); margin-left: 6px; }
+.sg-card .nm2 { font-weight: 700; font-size: 14px; line-height: 1.35; margin-top: 4px; min-height: 2.7em; overflow-wrap: anywhere; }
+.sg-card .v { font-family: var(--f-display); font-size: 24px; line-height: 1.1; color: var(--red); margin-top: 2px; }
+.sg-card .l { font-size: 11px; color: var(--ink-2); }
+.rumors h2 { font-family: var(--f-display); font-weight: 400; font-size: 19px; }
+.ritem.win { box-shadow: inset 3px 0 0 var(--red); }
+.filt { margin-bottom: 4px; }
+.filt > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--ink-2); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.filt > summary::-webkit-details-marker { display: none; }
+.filt > summary::after { content: "▾"; font-size: 11px; }
+.filt[open] > summary::after { content: "▴"; }
+.filt[open] > summary { color: var(--ink); }
+#fcount:empty { display: none; }
+#fcount { background: var(--red); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 18px; }
+.filt > .controls { margin-top: 8px; }
+.list > .row:nth-child(-n+3) .rk { justify-self: end; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; }
+.tag.sgd { background: var(--red); color: #fff; font-weight: 700; }
+.dname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
+.pname { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .copy .lbl-long { display: none; } .copy { padding: 8px 11px; } }
+.totop { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 35; width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; line-height: 1; box-shadow: 0 4px 14px rgba(15, 26, 44, .18); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.totop.on { opacity: 1; pointer-events: auto; transform: none; }
 </style>
 
 <header class="appbar">
@@ -422,10 +466,10 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
   <div class="eyebrow"><span class="flight">MLB → NPB</span><span>2027 SEASON FORECAST</span></div>
   <h1>助っ人レーダー <span class="yr">2027</span></h1>
   <p class="lede">2026年にメジャーか3A（マイナー最上位）でプレーした全選手について、来季に日本でプレーする確率と、来日した場合の成績・能力を予想しました。過去に来日した外国人選手のデータで学習・検証したモデルです。</p>
+  <div class="signed" id="signed"></div>
   <a class="xlink" href="https://younegi826.github.io/raiyoho/mlb/">逆に、日本人選手がメジャーに行ったら？ <b>メジャー挑戦レーダー →</b></a>
   <p class="upd" id="upd"></p>
   <div class="facts" id="facts"></div>
-  <div class="signed" id="signed"></div>
 </section>
 
 <section class="wrap rumors" id="rumors" aria-label="話題の選手・報道"></section>
@@ -445,6 +489,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
         <button type="button" id="r-B" data-role="B" aria-pressed="false">野手</button>
       </div>
     </div>
+    <details class="filt" id="filt"><summary>詳しく絞り込む <span id="fcount"></span></summary>
     <div class="controls">
       <select id="pos" class="sel" aria-label="ポジション"></select>
       <select id="roster" class="sel" aria-label="ロスター状況">
@@ -463,6 +508,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
         <option value="jp">日本人選手だけ</option>
       </select>
     </div>
+    </details>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
     <button type="button" class="more" id="more">さらに表示</button>
@@ -473,7 +519,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
       <div class="dname" id="dname"></div>
       <button type="button" class="imgbtn" id="img" aria-label="シェア用の画像を作る"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="7" cy="8.5" r="1.6" fill="currentColor"/><path d="M3 14.5l4.5-4 3 2.5 3-3 3.5 3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></button>
       <button type="button" class="star" id="fav" aria-pressed="false" aria-label="お気に入りに追加">☆</button>
-      <button type="button" class="copy" id="copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 13V5a2 2 0 0 1 2-2h7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>投稿用にコピー</button>
+      <button type="button" class="copy" id="copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 13V5a2 2 0 0 1 2-2h7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span><span class="lbl-long">投稿用に</span>コピー</span></button>
     </div>
     <div class="dbody" id="dbody"></div>
   </aside>
@@ -866,10 +912,13 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
     '<div class="fact"><div class="k">分析した選手</div><div class="v">' + M.n.toLocaleString() + '<small>人</small></div><div class="s">2026年にMLBに出場した選手と、3Aで100打席（投手は100打者）以上の選手</div></div>' +
     '<div class="fact"><div class="k">過去5年の答え合わせ</div><div class="v">' + cap20 + '<small>%</small></div><div class="s">実際の来日選手のうち、前年ランキングの上位20%にいた割合（上位10%なら' + cap10 + "%）</div></div>";
   var signed = P.filter(function (p) { return p.sg; });
+  function sgDate(p) { var m = /(\d{4})年(\d+)月(\d+)日/.exec(p.sg || ""); return m ? [+m[1] * 10000 + +m[2] * 100 + +m[3], +m[2] + "/" + +m[3]] : [0, ""]; }
+  signed.sort(function (a, b) { return sgDate(b)[0] - sgDate(a)[0]; });
   if (signed.length) {
-    document.getElementById("signed").innerHTML = '<span class="lab">移籍が決まった選手</span>' + signed.map(function (p) {
-      return '<button type="button" class="chip-btn" data-id="' + p.i + '"><b>' + esc(p.k) + "</b><span>" + esc(p.sgt) + "</span></button>";
-    }).join("");
+    document.getElementById("signed").innerHTML = '<div class="sg-head"><h2>来季の新助っ人 <em>' + signed.length + '人</em></h2><small>契約が決まった選手 · タップで日本での予想</small></div><div class="sg-row">' + signed.map(function (p) {
+      var bat = p.r === "B", v = p.pr ? (bat ? r3(p.pr.OPS) : f2(p.pr.ERA)) : "—";
+      return '<button type="button" class="sg-card" data-id="' + p.i + '"><span><span class="tm">' + esc(p.sgt) + '</span><span class="dt">' + sgDate(p)[1] + '</span></span><span class="nm2">' + esc(p.k) + '</span><span class="v">' + v + '</span><span class="l">' + (bat ? "日本での予想OPS" : "日本での予想防御率") + "</span></button>";
+    }).join("") + "</div>";
   }
 
   // ---------- filters (search, pitcher/hitter, position, roster status) ----------
@@ -935,7 +984,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
     return '<button type="button" class="row" data-id="' + p.i + '"' + (state.sel === p.i ? ' aria-current="true"' : "") + ">" +
       '<span class="rk">' + (i + 1) + "</span>" +
       '<span class="who"><span class="nm">' + esc(p.k) + (FAV[p.i] ? '<span class="favmark" aria-label="お気に入り">★</span>' : "") + '</span><span class="en">' + esc(p.n) + "</span>" +
-      '<span class="meta"><span>' + esc(metaText(p)) + "</span>" + (p.lv === "3A" ? '<span class="tag aaa">3A</span>' : "") + rosterTag(p) + (p.jpn ? '<span class="tag jp">日本人</span>' : "") + gradeTags(p) + "</span></span>" +
+      '<span class="meta"><span>' + esc(metaText(p)) + "</span>" + (p.sg ? '<span class="tag sgd">' + esc(p.sgt) + "と契約</span>" : "") + (p.lv === "3A" ? '<span class="tag aaa">3A</span>' : "") + (p.sg ? "" : rosterTag(p)) + (p.jpn ? '<span class="tag jp">日本人</span>' : "") + gradeTags(p) + "</span></span>" +
       '<span class="metric"><b class="' + (m.hot ? "hot" : "") + '">' + m.v + "</b>" + (m.bar != null ? '<span class="mbar"><i style="width:' + m.bar.toFixed(1) + '%"></i></span>' : "<small>" + m.lab + "</small>") +
       '<span class="sub">' + esc(m.sub) + "</span></span></button>";
   }
@@ -1170,10 +1219,10 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
     var odds = p.p >= 0.02 ? "約" + Math.round(1 / p.p) + "人に1人" : p.p >= 0.002 ? "約" + (Math.round(1 / p.p / 10) * 10) + "人に1人" : "ほぼなし";
     var h = '<div class="pass"><div class="airmail"></div><div class="pass-top"><div class="pass-main">' +
       '<div class="route"><span class="team">' + esc(from) + "</span>" + ARROW + '<span class="to">NPB</span><span>2027</span></div>' +
-      '<h2 class="pname" id="pname">' + esc(p.k) + '</h2><div class="pen">' + esc(p.n) + "</div>" +
+      '<h2 class="pname" id="pname">' + esc(p.k).replace(/・/g, "・<wbr>") + '</h2><div class="pen">' + esc(p.n) + "</div>" +
       '<div class="psub">' + [p.j ? "NPB登録名「" + p.j + "」" : "", POS[p.po] || p.po, p.a ? p.a + "歳（2027年）" : "", ROSTER_TXT[p.st]].filter(Boolean).map(esc).join(" · ") + "</div></div>" +
       '<div class="stub"><div class="lab">来日確率</div><div class="big">' + (p.sg ? "移籍済" : pct(p.p)) + '</div><div class="odds">' + (p.sg ? esc(p.sgt) : odds) + "</div></div></div>";
-    if (p.sg) h += '<div class="banner">' + esc(p.sg) + "（" + esc(p.sgt) + "）</div>";
+    if (p.sg) h += '<div class="banner">' + esc(p.sg) + (p.sgt && p.sg.indexOf(p.sgt) >= 0 ? "" : "（" + esc(p.sgt) + "）") + "</div>";
     if (p.jpn) h += '<div class="banner info">日本人選手の来日（復帰）確率は、年齢と出場量だけで出した簡易推定です。</div>';
     if (p.w && p.w.length && !p.sg) {
       h += '<div class="whybox"><div class="why">' + p.w.map(function (w) {
@@ -1393,7 +1442,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
     if (FAV[id]) { delete FAV[id]; toast("お気に入りから外しました"); } else { FAV[id] = 1; toast("★ お気に入りに追加しました"); track("fav/" + byId[id].n); }
     saveFav(); paintFav(); renderList(); markSelected();
   });
-  if (APP && navigator.share) document.getElementById("copy").lastChild.textContent = "シェア";
+  if (APP && navigator.share) (function (c) { c.lastChild.textContent = "シェア"; var s = c.querySelector(".lbl-long"); if (s) s.parentNode.removeChild(s); })(document.getElementById("copy"));
   if (M.updated) document.getElementById("upd").textContent = "データ更新：" + M.updated + "（MLB・3Aは2026年シーズン終了まで、NPBは10月2日まで）";
 
   // ---------- events ----------
@@ -1522,7 +1571,7 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
       var nm = p ? p.k : x.name ? x.name : "";
       var num = p ? '<div class="rnum"><b>' + (x.stage === "決定" || x.stage === "合意" ? (p.r === "B" ? r3(p.pr.OPS) : f2(p.pr.ERA)) : pct(p.p)) + "</b>" +
         (x.stage === "決定" || x.stage === "合意" ? (p.r === "B" ? "日本での予想OPS" : "日本での予想防御率") : "来日確率") + "</div>" : "<div></div>";
-      return '<div class="ritem' + (p ? " click" : "") + '"' + (p ? ' data-id="' + p.i + '"' : "") + '><span class="rst s-' + esc(x.stage || "動き") + '">' + esc(x.stage || "動き") + "</span>" +
+      return '<div class="ritem' + (p ? " click" : "") + (x.stage === "決定" || x.stage === "合意" ? " win" : "") + '"' + (p ? ' data-id="' + p.i + '"' : "") + '><span class="rst s-' + esc(x.stage || "動き") + '">' + esc(x.stage || "動き") + "</span>" +
         '<div class="rbody">' + (nm ? "<b>" + esc(nm) + "</b> → " : "") + "<b>" + esc(x.team || "") + "</b>　" + esc(x.title || "") +
         '<div class="rmeta">' + fmtDate(x.date) + "・" + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.source || "出典") + "</a>" : esc(x.source || "")) + "</div></div>" + num + "</div>";
     }).join("") + (items.length > 4 ? '<button type="button" class="rmore" id="rmore">' + (rumorsAll ? "閉じる" : "すべて見る（" + items.length + "件）") + "</button>" : "") +
@@ -1593,6 +1642,23 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric
   });
   document.getElementById("install-x").addEventListener("click", function () { hide(14); });
   window.addEventListener("appinstalled", function () { hide(3650); });
+})();
+</script>
+<button type="button" class="totop" id="totop" aria-label="リストの先頭へ">↑</button>
+<script>
+(function () {
+  var ids = ["pos", "roster", "lvl", "nat"], d = document.getElementById("filt"), c = document.getElementById("fcount");
+  function upd() {
+    var n = ids.filter(function (i) { var e = document.getElementById(i); return e && e.value && !e.disabled; }).length;
+    c.textContent = n ? n + "件" : "";
+    if (n) d.open = true;
+  }
+  ids.forEach(function (i) { var e = document.getElementById(i); if (e) e.addEventListener("change", upd); });
+  if (window.matchMedia && matchMedia("(min-width: 960px)").matches) d.open = true;
+  upd(); setTimeout(upd, 0);
+  var t = document.getElementById("totop"), b = document.getElementById("board");
+  window.addEventListener("scroll", function () { t.classList.toggle("on", window.scrollY > b.offsetTop + 400); }, { passive: true });
+  t.addEventListener("click", function () { window.scrollTo({ top: Math.max(0, b.offsetTop - 120), behavior: "smooth" }); });
 })();
 </script>
 </body>

@@ -143,6 +143,38 @@ section.about p, section.about li { color: var(--ink-2); max-width: 46em; }
 .shot img { max-width: 100%; border-radius: 8px; border: 1px solid var(--line); }
 footer { padding: 20px 0 40px; font-size: 12px; color: var(--ink-3); }
 @media (max-width: 420px) { .brand b { display: none; } .pname { font-size: 24px; } }
+
+.dch { display: grid; gap: 2px; margin: 8px 0 2px; padding: 10px 12px; border-radius: 10px; background: var(--track); font-size: 13px; color: var(--ink-2); }
+.dch b { font-size: 14px; color: var(--ink); }
+.dch.win { background: var(--red-soft); }
+.dch.win b { color: var(--red); }
+#back.iconbtn { background: var(--ink); color: var(--card); border-color: var(--ink); padding: 0 16px; }
+/* ---------- 2026-12 UI pass ---------- */
+.lede { font-size: 14px; }
+.facts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin: 14px 0 4px; }
+.fact { padding: 8px 12px; }
+.fact b { font-size: 18px; }
+.fact span { display: block; font-size: 11px; line-height: 1.45; }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
+.newsbox h2 { font-size: 21px; }
+.ncard.win { border-color: transparent; box-shadow: inset 0 4px 0 var(--red), 0 0 0 1px var(--line); padding-top: 14px; }
+.ncard.win .nname { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.nmove { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.nmove b { color: var(--red); }
+.nstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 4px 0 2px; padding: 8px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.nstats div { min-width: 0; text-align: center; }
+.nstats b { display: block; font-family: var(--f-mono); font-size: 19px; font-weight: 600; line-height: 1.15; }
+.nstats b.hi { color: var(--red); }
+.nstats span { font-size: 10.5px; color: var(--ink-3); }
+.nlab { font-size: 11px; color: var(--ink-3); }
+.newsmore { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px dashed var(--line); background: none; border-radius: 10px; color: var(--ink-2); font-size: 13px; font-weight: 700; }
+.chk { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 12px; }
+.chk:has(input:checked) { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
+.list > .row:nth-child(-n+3) .rk { justify-self: center; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ink); color: var(--card); font-weight: 600; }
+.row:has(.tag.ch) { box-shadow: inset 3px 0 0 var(--red); }
+.pname { word-break: keep-all; }
+.totop { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 35; width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; line-height: 1; box-shadow: 0 4px 14px rgba(15, 26, 44, .18); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.totop.on { opacity: 1; pointer-events: auto; transform: none; }
 </style>
 </head>
 <body>
@@ -156,8 +188,8 @@ footer { padding: 20px 0 40px; font-size: 12px; color: var(--ink-3); }
   <div class="eyebrow"><span class="flight">NPB → MLB</span> · 更新 <span id="upd"></span></div>
   <h1>もし日本人選手が<br>メジャーに行ったら<span class="yr">？</span></h1>
   <p class="lede">12球団の日本人支配下選手 <b id="nAll"></b> 人全員が、来季（2027年）メジャーでプレーした場合の成績を予想しました。実際にメジャーへ移った選手のデータで作ったモデルです。</p>
-  <div class="facts" id="facts"></div>
   <section class="newsbox" aria-labelledby="newsH"><h2 id="newsH">メジャー挑戦の動き <span class="nupd" id="newsUpd"></span></h2><div class="news" id="news"></div></section>
+  <div class="facts" id="facts"></div>
 </div>
 
 <div class="tabs-wrap"><div class="wrap">
@@ -394,8 +426,9 @@ footer { padding: 20px 0 40px; font-size: 12px; color: var(--ink-3); }
   }
   function detailHTML(p) {
     var q = p.pr, h = "";
-    h += '<div class="dhead"><div class="route">' + esc(p.t) + " → MLB" + (p.a ? " · " + p.a + "歳（2027年）" : "") + (p.th ? " · " + p.th + "投" + p.ba + "打" : "") + "</div>";
+    h += '<div class="dhead"><div class="route">' + esc(p.t) + " → " + (/と契約$/.test(p.ch || "") ? esc(p.ch.replace(/と契約$/, "")) : "MLB") + (p.a ? " · " + p.a + "歳（2027年）" : "") + (p.th ? " · " + p.th + "投" + p.ba + "打" : "") + "</div>";
     h += '<h2 class="pname" id="dName">' + esc(p.n) + '</h2><div class="pkana">' + esc(p.k || "") + "　" + (p.r === "B" ? esc(p.pos) : esc(q.role)) + "</div></div>";
+    if (p.ch) { var NC = (D.news && D.news.items || []).filter(function (n) { return n.pid === p.i; })[0]; h += '<div class="dch' + (/と契約$/.test(p.ch) ? " win" : "") + '"><b>' + esc(p.ch) + "</b>" + (NC ? "<span>" + esc(NC.title) + "</span>" : "") + "</div>"; }
     if (p.r === "B") {
       h += '<div class="card"><h3>メジャーでの予想（600打席）</h3><div class="big">' +
         "<div><b>" + f3(q.AVG) + "</b><span>打率</span></div><div><b>" + q.HR + "</b><span>本塁打</span></div><div><b>" + f3(q.OPS) + "</b><span>OPS</span></div>" +
@@ -549,22 +582,47 @@ footer { padding: 20px 0 40px; font-size: 12px; color: var(--ink-3); }
   (function () {
     var N = D.news || { items: [] };
     $("newsUpd").textContent = N.updated ? "（" + N.updated.replace(/^\d+-0?(\d+)-0?(\d+)$/, "$1月$2日") + "更新）" : "";
-    var seen = {}, html = "";
+    var seen = {}, wins = [], rest = [];
+    function cell(v, l, hi) { return "<div><b" + (hi ? ' class="hi"' : "") + ">" + v + "</b><span>" + l + "</span></div>"; }
     N.items.forEach(function (n) {
       if (n.pid == null || seen[n.pid]) return; seen[n.pid] = 1;
       var p = byId(n.pid); if (!p || p.nodata) return;
-      var q = p.pr, line = p.r === "B" ? "メジャー予想：打率" + f3(q.AVG) + "・" + q.HR + "本・OPS" + f3(q.OPS) + "（WAR " + p.war.toFixed(1) + "）"
+      var q = p.pr, latest = N.items.filter(function (m) { return m.pid === n.pid; });
+      var win = /と契約$/.test(p.ch || "");
+      var top = '<div class="ntop"><span class="nst' + (p.ch === "海外FA" ? " fa" : "") + '">' + esc(p.ch || n.stage) + "</span><span>" + esc(p.t) + "</span><span>" + n.date.slice(5).replace("-", "/") + "</span></div>";
+      if (win) {
+        var cells = p.r === "B" ? cell(f3(q.AVG), "打率") + cell(q.HR, "本塁打") + cell(f3(q.OPS), "OPS") + cell(p.war.toFixed(1), "WAR", true)
+          : q.role === "先発" ? cell(f2(q.ERA), "防御率") + cell(q.W + "-" + q.L, "勝敗") + cell(q.SO, "奪三振") + cell(p.war.toFixed(1), "WAR", true)
+          : cell(f2(q.ERA), "防御率") + cell(q.K9.toFixed(1), "奪三振率") + cell(f2(q.WHIP), "WHIP") + cell(p.war.toFixed(1), "WAR", true);
+        wins.push('<button class="ncard win" data-i="' + p.i + '">' + top + '<div class="nname">' + esc(p.n) + '</div><div class="nmove">' + esc(p.t) + " → <b>" + esc(p.ch.replace(/と契約$/, "")) + "</b></div>" +
+          '<div class="nlab">メジャーでの予想（フル出場換算）</div><div class="nstats">' + cells + '</div><div class="ntitle">' + esc(latest[0].title) + '</div><div class="nsrc">出典：' + esc(latest[0].source) + "</div></button>");
+        return;
+      }
+      var line = p.r === "B" ? "メジャー予想：打率" + f3(q.AVG) + "・" + q.HR + "本・OPS" + f3(q.OPS) + "（WAR " + p.war.toFixed(1) + "）"
         : "メジャー予想：" + q.role + "で防御率" + f2(q.ERA) + (q.role === "先発" ? "・" + q.W + "勝" + q.L + "敗" : "") + "（WAR " + p.war.toFixed(1) + "）";
-      var latest = N.items.filter(function (m) { return m.pid === n.pid; });
-      html += '<button class="ncard" data-i="' + p.i + '"><div class="ntop"><span class="nst' + (p.ch === "海外FA" ? " fa" : "") + '">' + esc(p.ch || n.stage) + "</span><span>" + esc(p.t) + "</span><span>" + n.date.slice(5).replace("-", "/") + "</span></div>" +
-        '<div class="nname">' + esc(p.n) + '</div><div class="ntitle">' + esc(latest[0].title) + '</div><div class="nline">' + line + '</div><div class="nsrc">出典：' + esc(latest[0].source) + "</div></button>";
+      rest.push('<button class="ncard" data-i="' + p.i + '">' + top + '<div class="nname">' + esc(p.n) + '</div><div class="ntitle">' + esc(latest[0].title) + '</div><div class="nline">' + line + '</div><div class="nsrc">出典：' + esc(latest[0].source) + "</div></button>");
     });
+    var all = wins.concat(rest), lim = Math.max(4, wins.length), html = all.slice(0, lim).join("");
+    if (wins.length) $("newsH").firstChild.textContent = "メジャー挑戦の動き ";
     $("news").innerHTML = html || '<p class="note">現在、報道はありません。</p>';
+    if (all.length > lim) {
+      var mb = document.createElement("button"); mb.className = "newsmore"; mb.textContent = "ほかの動きも見る（" + (all.length - lim) + "件）";
+      mb.addEventListener("click", function () { $("news").innerHTML = all.join(""); mb.remove(); });
+      $("news").parentNode.appendChild(mb);
+    }
     $("news").addEventListener("click", function (e) { var b = e.target.closest(".ncard"); if (b) { open(+b.dataset.i, true); track("news_click", {}); } });
   })();
   setSorts(); render();
   var m = /[?&]p=(\d+)/.exec(location.search);
   if (m) { history.replaceState(null, "", location.pathname); open(+m[1], true); }
+})();
+</script>
+<button type="button" class="totop" id="totop" aria-label="リストの先頭へ">↑</button>
+<script>
+(function () {
+  var t = document.getElementById("totop"), tw = document.querySelector(".tabs-wrap");
+  window.addEventListener("scroll", function () { t.classList.toggle("on", window.scrollY > tw.offsetTop + 500); }, { passive: true });
+  t.addEventListener("click", function () { window.scrollTo({ top: Math.max(0, tw.offsetTop - 56), behavior: "smooth" }); });
 })();
 </script>
 </body>
